@@ -3,9 +3,41 @@ package agh.po.symulator;
 public class SkrzyniaBiegow {
     private int aktualnyBieg;
     private int iloscBiegow;
+    private Sprzeglo sprzeglo;
 
     public SkrzyniaBiegow(String producent, String model, int iloscBiegow) {
         this.iloscBiegow = iloscBiegow;
-        this.aktualnyBieg = 0; // 0 = bieg neutralny
+        this.aktualnyBieg = 0;
+        this.sprzeglo = sprzeglo;// 0 = bieg neutralny
+    }
+    public void setAktualnyBieg(int bieg) {
+        this.aktualnyBieg = bieg;
+    }
+
+    public void zwiekszBieg() {
+        if (!sprzeglo.isWcisniete()) {
+            // Rzucamy gotowy wyjątek
+            throw new IllegalStateException("Nie można zmienić biegu bez wciśniętego sprzęgła");
+        }
+        if (aktualnyBieg < iloscBiegow) {
+            aktualnyBieg++;
+            System.out.println("Zmieniono bieg na: " + aktualnyBieg);
+        } else {
+            System.out.println("Osiągnięto maksymalny bieg");
+        }
+    }
+
+    public void zmniejszBieg() {
+        if (!sprzeglo.isWcisniete()) {
+            throw new IllegalStateException("Nie można zmienić biegu bez wciśniętego sprzęgła");
+        }
+
+        if (aktualnyBieg > 0) {
+            aktualnyBieg--;
+            System.out.println("Zmieniono bieg na: " + aktualnyBieg);
+        } else {
+            System.out.println("Jesteś na biegu neutralnym (0)");
+        }
     }
 }
+
