@@ -5,10 +5,10 @@ public class SkrzyniaBiegow {
     private int iloscBiegow;
     private Sprzeglo sprzeglo;
 
-    public SkrzyniaBiegow(String producent, String model, int iloscBiegow) {
+    public SkrzyniaBiegow(String producent, String model, int iloscBiegow, Sprzeglo sprzeglo) {
         this.iloscBiegow = iloscBiegow;
         this.aktualnyBieg = 0;
-        this.sprzeglo = sprzeglo;// 0 = bieg neutralny
+        this.sprzeglo = sprzeglo;
     }
     public void setAktualnyBieg(int bieg) {
         this.aktualnyBieg = bieg;
@@ -39,5 +39,7 @@ public class SkrzyniaBiegow {
             System.out.println("Jesteś na biegu neutralnym (0)");
         }
     }
+    public int getAktualnyBieg() { return aktualnyBieg; }
+    public int getIloscBiegow() { return iloscBiegow; }
 }
 

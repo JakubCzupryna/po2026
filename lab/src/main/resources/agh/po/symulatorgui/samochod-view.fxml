@@ -13,10 +13,11 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.Priority?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
-
+    fx:controller="agh.po.symulatorgui.SamochodController"
     <!-- LEWY PANEL: Status i sterowanie -->
     <left>
         <ScrollPane fitToWidth="true" prefWidth="320.0" style="-fx-background-color: transparent;">
@@ -120,7 +121,7 @@
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 10; -fx-background-color: #f4f4f4; -fx-border-color: #ccc; -fx-border-width: 0 0 1 0;">
             <Label text="Wybór samochodu:"/>
-            <TextField fx:id="carComboBox" promptText="Wpisz/wybierz auto..." prefWidth="200.0"/>
+            <ComboBox fx:id="carComboBox" promptText="Wybierz auto..." prefWidth="200.0"/>
             <Button fx:id="dodajAutoButton" text="Dodaj nowy"/>
             <Button fx:id="usunAutoButton" text="Usuń"/>
         </HBox>
@@ -133,8 +134,7 @@
                 <Insets top="10.0" left="10.0"/>
             </padding>
 
-            <!-- Ikona samochodu (Pamiętaj o dodaniu pliku car.png w resources/images/) -->
-            <ImageView fitWidth="40.0" fitHeight="28.0" preserveRatio="true" VBox.vgrow="NEVER">
+            <ImageView fx:id="carImageView" fitWidth="40.0" fitHeight="28.0" preserveRatio="true" VBox.vgrow="NEVER">
                 <image>
                     <Image url="@/images/car.png"/>
                 </image>

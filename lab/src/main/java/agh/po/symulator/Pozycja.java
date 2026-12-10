@@ -44,5 +44,7 @@ public class Pozycja {
             this.aktualizujPozycje(deltaX, deltaY);
         }
     }
+    public double getX() { return x; }
+    public double getY() { return y; }
 
 }

@@ -68,4 +68,6 @@ public class Silnik {
             System.out.println("Silnik wyłączony.");
         }
     }
+    public int getObroty() { return obroty; }
+    public int getMaxObroty() { return maxObroty; }
 }
