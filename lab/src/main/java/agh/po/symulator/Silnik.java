@@ -1,10 +1,11 @@
 package agh.po.symulator;
 
-public class Silnik {
+public class Silnik extends Komponent{
     private int maxObroty;
     private int obroty;
 
-    public Silnik(int maxObroty) {
+    public Silnik(String producent, String model, int maxObroty) {
+        super(producent, model);
         this.maxObroty = maxObroty;
         this.obroty = 0;
     }

@@ -1,8 +1,15 @@
 package agh.po.symulatorgui;
 
+
+import agh.po.symulator.Samochod;
+import agh.po.symulator.Silnik;
+import agh.po.symulator.SkrzyniaBiegow;
+import agh.po.symulator.Sprzeglo;
+import agh.po.symulator.Pozycja;
 import agh.po.symulator.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
@@ -38,6 +45,7 @@ public class SamochodController {
     @FXML private ImageView carImageView;
 
 
+
     private Samochod samochod;
     private Sprzeglo sprzeglo;
     private Silnik silnik;
@@ -50,7 +58,7 @@ public class SamochodController {
         this.silnik = silnik;
         this.skrzynia = skrzynia;
         this.pozycja = new Pozycja(10, 10); // startowa pozycja na mapie
-        //odświeżanie;
+        odswiezWidok();
     }
 
     @FXML
@@ -58,10 +66,84 @@ public class SamochodController {
         // Podpięcie zdarzeń do przycisków
         wlaczButton.setOnAction(e -> {
             samochod.wlacz();
-            //odświezanie;
+            odswiezWidok();
         });
         wylaczButton.setOnAction(e -> {
             samochod.wylacz();
-            //odświeżanie;
+            odswiezWidok();
         });
+
+        biegUpButton.setOnAction(e -> {
+            try {
+                skrzynia.zwiekszBieg();
+            } catch (IllegalStateException ex) {
+                System.out.println("Błąd: " + ex.getMessage());
+            }
+            odswiezWidok();
+        });
+        biegDownButton.setOnAction(e -> {
+            try {
+                skrzynia.zmniejszBieg();
+            } catch (IllegalStateException ex) {
+                System.out.println("Błąd: " + ex.getMessage());
+            }
+            odswiezWidok();
+        });
+
+        gazUpButton.setOnAction(e -> {
+            silnik.zwiekszObroty(500);
+            odswiezWidok();
+        });
+        gazDownButton.setOnAction(e -> {
+            silnik.zmniejszObroty(500);
+            odswiezWidok();
+        });
+
+        wcisnijSprzegloButton.setOnAction(e -> {
+            sprzeglo.wcisnij();
+            odswiezWidok();
+        });
+        zwolnijSprzegloButton.setOnAction(e -> {
+            sprzeglo.zwolnij();
+            odswiezWidok();
+        });
+
+
+        dodajAutoButton.setOnAction(e -> System.out.println("Dodaj auto: " + carComboBox.getText()));
+        usunAutoButton.setOnAction(e -> System.out.println("Usuń auto: " + carComboBox.getText()));
+    }
+
+
+    private void odswiezWidok() {
+        if (samochod == null) return;
+
+        // Samochód
+        modelTextField.setText(silnik != null ? silnik.getModel() : "");
+        rejestracjaTextField.setText("ABC 1234"); // brak pola w modelu – przykładowa wartość
+        wagaTextField.setText("1000"); // brak getWaga w modelu – przykładowa
+        predkoscTextField.setText(String.valueOf(silnik.getObroty() / 100)); // uproszczenie
+
+        // Skrzynia
+        nazwaSkrzyniTextField.setText(skrzynia.getModel());
+        biegTextField.setText(String.valueOf(skrzynia.getAktualnyBieg()));
+
+        // Silnik
+        nazwaSilnikaTextField.setText(silnik.getModel());
+        obrotyTextField.setText(String.valueOf(silnik.getObroty()));
+
+        // Sprzęgło
+        stanSprzeglaTextField.setText(sprzeglo.isWcisniete() ? "Wciśnięte" : "Zwolnione");
+
+        // Pozycja na mapie (aktualizacja obrazka)
+        if (carImageView != null) {
+            carImageView.setLayoutX(pozycja.getX());
+            carImageView.setLayoutY(pozycja.getY());
+        }
+    }
+
+    // Metoda do wywołania z zewnątrz
+    public void aktualizujPozycje(double deltaX, double deltaY) {
+        pozycja.aktualizujPozycje(deltaX, deltaY);
+        odswiezWidok();
+    }
 }

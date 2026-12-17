@@ -1,11 +1,12 @@
 package agh.po.symulator;
 
-public class SkrzyniaBiegow {
+public class SkrzyniaBiegow extends Komponent{
     private int aktualnyBieg;
     private int iloscBiegow;
     private Sprzeglo sprzeglo;
 
     public SkrzyniaBiegow(String producent, String model, int iloscBiegow, Sprzeglo sprzeglo) {
+        super(producent, model);
         this.iloscBiegow = iloscBiegow;
         this.aktualnyBieg = 0;
         this.sprzeglo = sprzeglo;

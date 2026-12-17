@@ -16,8 +16,8 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.Priority?>
 
-<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
-    fx:controller="agh.po.symulatorgui.SamochodController"
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+    fx:controller="agh.po.symulatorgui.SamochodController">
     <!-- LEWY PANEL: Status i sterowanie -->
     <left>
         <ScrollPane fitToWidth="true" prefWidth="320.0" style="-fx-background-color: transparent;">
