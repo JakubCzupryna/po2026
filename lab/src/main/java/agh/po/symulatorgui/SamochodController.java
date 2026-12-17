@@ -14,8 +14,9 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.application.Platform;
+import agh.po.symulator.SamochodListener;
 
-public class SamochodController {
+public class SamochodController implements SamochodListener {
 
     @FXML private TextField modelTextField;
     @FXML private TextField rejestracjaTextField;
@@ -38,7 +39,7 @@ public class SamochodController {
     @FXML private Button wcisnijSprzegloButton;
     @FXML private Button zwolnijSprzegloButton;
 
-    @FXML private TextField carComboBox;
+    @FXML private ComboBox<Samochod> carComboBox;
     @FXML private Button dodajAutoButton;
     @FXML private Button usunAutoButton;
 
@@ -53,6 +54,7 @@ public class SamochodController {
     private Pozycja pozycja;
 
     public void init(Samochod samochod, Sprzeglo sprzeglo, Silnik silnik, SkrzyniaBiegow skrzynia) {
+        this.samochod.addListener(this);
         this.samochod = samochod;
         this.sprzeglo = sprzeglo;
         this.silnik = silnik;
@@ -66,11 +68,9 @@ public class SamochodController {
         // Podpięcie zdarzeń do przycisków
         wlaczButton.setOnAction(e -> {
             samochod.wlacz();
-            odswiezWidok();
         });
         wylaczButton.setOnAction(e -> {
             samochod.wylacz();
-            odswiezWidok();
         });
 
         biegUpButton.setOnAction(e -> {
@@ -79,7 +79,6 @@ public class SamochodController {
             } catch (IllegalStateException ex) {
                 System.out.println("Błąd: " + ex.getMessage());
             }
-            odswiezWidok();
         });
         biegDownButton.setOnAction(e -> {
             try {
@@ -87,30 +86,31 @@ public class SamochodController {
             } catch (IllegalStateException ex) {
                 System.out.println("Błąd: " + ex.getMessage());
             }
-            odswiezWidok();
         });
 
         gazUpButton.setOnAction(e -> {
             silnik.zwiekszObroty(500);
-            odswiezWidok();
         });
         gazDownButton.setOnAction(e -> {
             silnik.zmniejszObroty(500);
-            odswiezWidok();
         });
 
         wcisnijSprzegloButton.setOnAction(e -> {
             sprzeglo.wcisnij();
-            odswiezWidok();
         });
         zwolnijSprzegloButton.setOnAction(e -> {
             sprzeglo.zwolnij();
-            odswiezWidok();
         });
 
 
-        dodajAutoButton.setOnAction(e -> System.out.println("Dodaj auto: " + carComboBox.getText()));
-        usunAutoButton.setOnAction(e -> System.out.println("Usuń auto: " + carComboBox.getText()));
+        dodajAutoButton.setOnAction(e -> System.out.println("Dodaj auto: " + carComboBox.getValue()));
+        usunAutoButton.setOnAction(e -> System.out.println("Usuń auto: " + carComboBox.getValue()));
+
+        carComboBox.setOnAction(event ->
+                ustawAktywny(carComboBox.getSelectionModel().getSelectedItem()));
+
+        carComboBox.getSelectionModel().selectFirst();
+        ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
     }
 
 
@@ -144,6 +144,20 @@ public class SamochodController {
     // Metoda do wywołania z zewnątrz
     public void aktualizujPozycje(double deltaX, double deltaY) {
         pozycja.aktualizujPozycje(deltaX, deltaY);
+        odswiezWidok();
+    }
+    @Override
+    public void update() {
+        odswiezWidok();
+    }
+    private void ustawAktywny(Samochod nowy) {
+        if (samochod != null) {
+            samochod.removeListener(this);
+        }
+        samochod = nowy;
+        if (samochod != null) {
+            samochod.addListener(this);
+        }
         odswiezWidok();
     }
 }
