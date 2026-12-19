@@ -11,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.application.Platform;
@@ -54,17 +55,28 @@ public class SamochodController implements SamochodListener {
     private Pozycja pozycja;
 
     public void init(Samochod samochod, Sprzeglo sprzeglo, Silnik silnik, SkrzyniaBiegow skrzynia) {
-        this.samochod.addListener(this);
         this.samochod = samochod;
         this.sprzeglo = sprzeglo;
         this.silnik = silnik;
         this.skrzynia = skrzynia;
         this.pozycja = new Pozycja(10, 10); // startowa pozycja na mapie
-        odswiezWidok();
+
+        carComboBox.getItems().add(samochod);
+        carComboBox.getSelectionModel().select(samochod);
+        ustawAktywny(samochod);
     }
 
     @FXML
     public void initialize() {
+        java.net.URL imgUrl = getClass().getResource("/images/car.png");
+        if (imgUrl != null) {
+            carImageView.setImage(new javafx.scene.image.Image(imgUrl.toExternalForm()));
+            carImageView.setFitWidth(100);
+            carImageView.setPreserveRatio(true);
+        } else {
+            System.out.println("BŁĄD: Nie znaleziono pliku /images/car.png!");
+        }
+
         // Podpięcie zdarzeń do przycisków
         wlaczButton.setOnAction(e -> {
             samochod.wlacz();
@@ -103,18 +115,40 @@ public class SamochodController implements SamochodListener {
         });
 
 
-        dodajAutoButton.setOnAction(e -> System.out.println("Dodaj auto: " + carComboBox.getValue()));
-        usunAutoButton.setOnAction(e -> System.out.println("Usuń auto: " + carComboBox.getValue()));
+        dodajAutoButton.setOnAction(e -> {
+            Sprzeglo s = new Sprzeglo("Luk", "Clutch");
+            Silnik sil = new Silnik("Ford", "2.0", 6500);
+            SkrzyniaBiegow skr = new SkrzyniaBiegow("ZF", "6MT", 6, s);
+            Samochod nowy = new Samochod(sil, skr, s, "KR " + (1000 + carComboBox.getItems().size()), "Ford Focus", 1300, 210);
+
+            carComboBox.getItems().add(nowy);
+            carComboBox.getSelectionModel().select(nowy);
+            ustawAktywny(nowy);
+        });
+
+        usunAutoButton.setOnAction(e -> {
+            Samochod wybrany = carComboBox.getSelectionModel().getSelectedItem();
+            if (wybrany != null) {
+                carComboBox.getItems().remove(wybrany);
+                carComboBox.getSelectionModel().selectFirst();
+                ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
+            }
+        });
 
         carComboBox.setOnAction(event ->
                 ustawAktywny(carComboBox.getSelectionModel().getSelectedItem()));
 
         carComboBox.getSelectionModel().selectFirst();
         ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
+
     }
 
 
     private void odswiezWidok() {
+        if (samochod != null && samochod.getPozycja() != null) {
+            carImageView.setTranslateX(samochod.getPozycja().getX());
+            carImageView.setTranslateY(samochod.getPozycja().getY());
+        }
         if (samochod == null) return;
 
         // Samochód

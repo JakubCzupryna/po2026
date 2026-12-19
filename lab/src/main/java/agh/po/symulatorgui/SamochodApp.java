@@ -37,7 +37,7 @@ public class SamochodApp extends Application {
         controller.init(samochod, sprzeglo, silnik, skrzynia);
 
         stage.setTitle("Symulator samochodu");
-        stage.setScene(new Scene(loader.load(), 1000, 600));
+        stage.setScene(scene);
         stage.show();
     }
     public static void main(String[] args) { launch(args); }

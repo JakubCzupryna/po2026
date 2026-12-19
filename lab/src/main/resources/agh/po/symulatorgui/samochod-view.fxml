@@ -16,8 +16,9 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.Priority?>
 
+<?import javafx.scene.layout.Pane?>
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-    fx:controller="agh.po.symulatorgui.SamochodController">
+            fx:controller="agh.po.symulatorgui.SamochodController">
     <!-- LEWY PANEL: Status i sterowanie -->
     <left>
         <ScrollPane fitToWidth="true" prefWidth="320.0" style="-fx-background-color: transparent;">
@@ -129,20 +130,11 @@
 
     <!-- ŚRODEK: Mapa -->
     <center>
-        <VBox style="-fx-background-color: lightgreen; -fx-border-color: #999; -fx-border-width: 1;">
-            <padding>
-                <Insets top="10.0" left="10.0"/>
-            </padding>
-
-            <ImageView fx:id="carImageView" fitWidth="40.0" fitHeight="28.0" preserveRatio="true" VBox.vgrow="NEVER">
-                <image>
-                    <Image url="@/images/car.png"/>
-                </image>
-            </ImageView>
-
-            <!-- Niewidoczny element, który "wypycha" mapę, by zajmowała resztę miejsca -->
-            <VBox VBox.vgrow="ALWAYS"/>
-        </VBox>
+        <Pane style="-fx-background-color: lightgreen; -fx-border-color: #999; -fx-border-width: 1;" BorderPane.alignment="CENTER">
+            <children>
+                <ImageView fx:id="carImageView" fitWidth="100.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" />
+            </children>
+        </Pane>
     </center>
 
 </BorderPane>

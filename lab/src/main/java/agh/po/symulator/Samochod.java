@@ -13,6 +13,7 @@ public class Samochod {
     private String model;
     private double waga;
     private double predkoscMax;
+    private Pozycja pozycja = new Pozycja(10, 10);
 
     public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia, Sprzeglo sprzeglo,
                     String nrRejest, String model, double waga, double predkoscMax) {
@@ -92,5 +93,9 @@ public class Samochod {
     public void zwolnijSprzeglo() {
         sprzeglo.zwolnij();
         notifyListeners();
+    }
+
+    public Pozycja getPozycja() {
+        return pozycja;
     }
 }
