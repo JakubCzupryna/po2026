@@ -1,3 +1,22 @@
+# IntelliJ IDEA
 .idea/
-target/
 *.iml
+
+# Maven
+target/
+
+# Lokalne konfiguracje i hasla
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+.run/
+
+# Kopie zapasowe baz danych
+*.dump
+*.backup
+
+# Logi aplikacji
+*.log
+logs/

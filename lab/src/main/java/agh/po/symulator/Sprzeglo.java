@@ -1,24 +1,21 @@
 package agh.po.symulator;
 
 public class Sprzeglo extends Komponent {
-    private boolean stanSprzegla; // true = wciśnięte, false = zwolnione [cite: 107]
+    private boolean stanSprzeglo; // czy jest wcisniete
 
-    public Sprzeglo(String producent, String model) {
-        super(producent, model);
-        this.stanSprzegla = false; // Domyślnie sprzęgło jest zwolnione
-
+    public Sprzeglo(String nazwa, double waga, double cena) {
+        super(nazwa, waga, cena); // do klasy komponent uruchamiamy konstruktor
+        this.stanSprzeglo = false;
     }
-
-    public void wcisnij() {
-        this.stanSprzegla = true;
-        System.out.println("Sprzęgło wciśnięte.");
+    public void wcisnij(){
+        this.stanSprzeglo = true;
+        System.out.println("Sprzeglo wcisniete");
     }
-    public void zwolnij() {
-        this.stanSprzegla = false;
-        System.out.println("Sprzęgło zwolnione.");
+    public void zwolnij(){
+        this.stanSprzeglo = false;
+        System.out.println("Sprzeglo zwolnione");
     }
-
-    public boolean isWcisniete() {
-        return stanSprzegla;
+    public boolean isSprzeglo(){
+        return this.stanSprzeglo;
     }
 }

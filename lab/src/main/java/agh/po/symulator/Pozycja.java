@@ -1,50 +1,51 @@
 package agh.po.symulator;
 
 public class Pozycja {
-        private double x;
-        private double y;
-
-        public Pozycja(double x, double y) {
-            this.x = x;
-            this.y = y;
+    private double x;
+    private double y;
+    public Pozycja(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+    public void aktualPozycja(double primX, double primY) {
+        this.x += primX;
+        this.y += primY;
+    }
+    public String getPozycja() {
+        return "(" + x + ", " + y + ")";
+    }
+    public double getX() {
+        return x;
+    }
+    public void setX(double x) {
+        this.x = x;
+    }
+    public double getY() {
+        return y;
+    }
+    public void setY(double y) {
+        this.y = y;
+    }
+    public void przemiesc(double dt, double v, Pozycja cel) {
+        if (cel == null || dt <= 0 || v <= 0) {
+            return;
         }
-    public void aktualizujPozycje(double deltaX, double deltaY) {
-        this.x += deltaX;
-        this.y += deltaY;
-    }
+        double dx = cel.getX() - this.x;
+        double dy = cel.getY() - this.y;
+        double dystans = Math.hypot(dx, dy);
 
-     //Zwraca pozycję jako String
-    public String getPozycja() {return "Pozycja (x: " + x + ", y: " + y + ")";
-    }
+        if(dystans == 0) {
+            return;
+        }
+        double krok = v * dt;
 
-    public void przenies(double dt, double V, Pozycja cel) {
-        //Obliczanie różnicy współrzędnych
-        double dx = cel.x - this.x;
-        double dy = cel.y - this.y;
-
-        //Obliczanie odległości do celu przez twierdzenie Pitagorasa
-        double odleglosc = Math.sqrt(dx * dx + dy * dy);
-
-        //obliczanie drogi, jaką pokona obiekt w tym kroku czasowym
-        double droga = V * dt;
-
-        //Sprawdzenie, czy w tym kroku dotrzemy do celu, czy go miniemy
-        if (odleglosc <= droga || odleglosc == 0) {
-            // Jeśli jesteśmy bardzo blisko lub droga jest większa niż dystans,
-            // po prostu ustawiamy pozycję na cel żeby nie przeskoczyć
-            this.x = cel.x;
-            this.y = cel.y;
+        if(krok >= dystans) {
+            this.x = cel.getX();
+            this.y = cel.getY();
         } else {
-            // Obliczam wektor jednostkowy (kierunek) i mnożę przez drogę
-            // To daje przesunięcie (deltaX, deltaY) w tym kroku
-            double deltaX = (dx / odleglosc) * droga;
-            double deltaY = (dy / odleglosc) * droga;
-
-            // aktualizacja pozycji
-            this.aktualizujPozycje(deltaX, deltaY);
+            double wspolczynnik = krok / dystans;
+            this.x += dx*wspolczynnik;
+            this.y += dy*wspolczynnik;
         }
     }
-    public double getX() { return x; }
-    public double getY() { return y; }
-
 }

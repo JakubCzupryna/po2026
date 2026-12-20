@@ -1,74 +1,45 @@
 package agh.po.symulator;
 
-public class Silnik extends Komponent{
-    private int maxObroty;
+public class Silnik extends Komponent {
+    private int max_Obroty;
     private int obroty;
-
-    public Silnik(String producent, String model, int maxObroty) {
-        super(producent, model);
-        this.maxObroty = maxObroty;
+    public Silnik(String nazwa, double waga, double cena, int max_Obroty) {
+        super(nazwa, waga, cena);
+        this.max_Obroty = max_Obroty;
         this.obroty = 0;
     }
-
     public void uruchom() {
-        if (obroty == 0) {
-            this.obroty = 1100;
-            System.out.println("Silnik uruchomiony, obroty: " + this.obroty);
-        } else {
-            System.out.println("Silnik pracuje.");
+        if(obroty == 0) {
+            this.obroty = 800;
+            System.out.println("Silnik uruchomiony, ilosc obrotow: " + obroty);
         }
     }
-
     public void zatrzymaj() {
         this.obroty = 0;
-        System.out.println("Silnik zatrzymany.");
+        System.out.println("Silnik zatrzymany, ilosc obrotow: 0");
     }
-    public void zwiekszObroty(int zmiana) {
-        if (obroty > 0) {
-            // Zabezpieczenie: jeśli zmiana jest ujemna, traktujemy ją jako 0 (lub można rzucić wyjątek)
-            if (zmiana < 0) {
-                System.out.println("Błąd: wartość zwiększenia nie może być ujemna.");
-                return;
-            }
-
-            this.obroty += zmiana;
-
-            // Zabezpieczenie przed przekroczeniem maksimum
-            if (this.obroty > this.maxObroty) {
-                this.obroty = this.maxObroty;
-                System.out.println("Osiągnięto maksymalne obroty: " + this.obroty);
+    public void zwiekszObroty() {
+        if(obroty > 0) {
+            if(obroty + 500 <= max_Obroty) {
+                obroty = obroty + 500;
             } else {
-                System.out.println("Obroty: " + this.obroty);
+                obroty = max_Obroty;
             }
+            System.out.println("Zwiekszono obroty do: " + obroty);
         } else {
-            System.out.println("Nie można zwiększyć obrotów - silnik wyłączony.");
+            System.out.println("ALERT: Nie uruchomiono silnika!");
         }
     }
-
-    public void zmniejszObroty(int zmiana) {
-        // Zabezpieczenie: jeśli zmiana jest ujemna, traktujemy ją jako 0
-        if (zmiana < 0) {
-            System.out.println("Błąd: wartość zmniejszenia nie może być ujemna.");
-            return;
-        }
-
-        if (obroty > 0) {
-            this.obroty -= zmiana;
-
-            // Zabezpieczenie przed spadkiem poniżej minimum:
-            if (this.obroty < 0) {
-                this.obroty = 0;
-                System.out.println("Silnik zatrzymany (obroty spadły do 0).");
-            } else if (this.obroty < 1100) {
-                this.obroty = 1100;
-                System.out.println("Obroty na biegu jałowym: " + this.obroty);
-            } else {
-                System.out.println("Obroty: " + this.obroty);
-            }
-        } else {
-            System.out.println("Silnik wyłączony.");
+    public void zmniejszObroty() {
+        if(obroty > 800) {
+            obroty = Math.max(800, obroty - 500);
+            System.out.println("Zmniejszono obroty do: " + obroty);
         }
     }
-    public int getObroty() { return obroty; }
-    public int getMaxObroty() { return maxObroty; }
+    public int getMax_Obroty() {
+        return max_Obroty;
+    }
+    public int getObroty() {
+        return obroty;
+    }
 }

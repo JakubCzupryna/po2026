@@ -4,40 +4,38 @@ import agh.po.animals.Animal;
 import agh.po.animals.Dog;
 import agh.po.animals.Parrot;
 import agh.po.animals.Snake;
-
-import java.util.ArrayList;
 import java.util.Random;
 
-
 public class Zoo {
-    ArrayList<Animal> list = new ArrayList<>();
-
-
-    public Zoo() {
-        Random r = new Random();
-        for (int i = 0; i < 100; i++) {
-            int num = r.nextInt(3);
-
-            if (num == 0) {
-                list.add(new Dog("pies" + i));
-            }
-            else if (num == 1) {
-                list.add(new Snake("snake" + i));
-            }
-            else {
-                list.add(new Parrot("papuga" + i));
+    Animal[] animals = new Animal[100];
+    //generujemy losowe zwierzeta w tablicy
+    public void randomAnimals() {
+        Random random = new Random();
+        for (int i = 0; i < animals.length; i++) {
+            int choice = random.nextInt(3); // losuje 0, 1 lub 2
+            if (choice == 0) {
+                animals[i] = new Parrot("Ara" + i);
+            } else if (choice == 1) {
+                animals[i] = new Dog("latek" + i);
+            } else {
+                animals[i] = new Snake("anakonda" + i);
             }
         }
     }
-    int ileNog() {
-        int legs = 0;
-        for (Animal a : list) {
-            legs = legs + a.legs;
+
+    // Metoda obliczająca sumę nóg wszystkich zwierząt
+    public int sumaNog() {
+        int sum = 0;
+        for (Animal animal : animals) { // skrocona petle
+            if (animal != null) { // zabezpiecnie przed brakiem liczby
+                sum += animal.getLegs();
+            }
         }
-        return legs;
+        return sum;
     }
     public static void main(String[] args) {
         Zoo zoo = new Zoo();
-        System.out.println("Legs = " + zoo.ileNog());
+        zoo.randomAnimals();
+        System.out.println("Suma nóg wszystkich zwierząt w Zoo: " + zoo.sumaNog());
     }
 }

@@ -1,14 +1,10 @@
 package agh.po.animals;
 
 public class Parrot extends Animal {
-
     public Parrot(String name) {
-        this.name = name;
-        this.legs = 2;
+        super(name, 2); // super odnosi sie do klasy animal uruchamia konstruktor
     }
-
-    @Override
     public String getDescription() {
-        return "Papuga " + name + " ma " + legs + " nogi.";
+        return "Papuga nazywana: " + name + "posiada " + legs + "nog";
     }
 }

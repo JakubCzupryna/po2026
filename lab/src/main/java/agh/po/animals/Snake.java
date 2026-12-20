@@ -1,14 +1,10 @@
 package agh.po.animals;
 
 public class Snake extends Animal {
-
     public Snake(String name) {
-        this.name = name;
-        this.legs = 0;
+        super(name, 0);
     }
-
-    @Override
     public String getDescription() {
-        return "Wąż " + name + " ma " + legs + " nóg.";
+        return "Wąż nazywany: " + name + "nie posiada nog";
     }
 }
