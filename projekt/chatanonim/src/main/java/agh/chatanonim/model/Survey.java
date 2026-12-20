@@ -17,6 +17,17 @@ public class Survey {
         this.comment = null;
         this.status = SurveyStatus.PENDING;
     }
+    public Survey(UUID meetingId,
+                  int anonymousId,
+                  Integer score,
+                  String comment,
+                  SurveyStatus status) {
+        this.meetingId = meetingId;
+        this.anonymousId = anonymousId;
+        this.score = score;
+        this.comment = comment;
+        this.status = status;
+    }
 
     public UUID getMeetingId() {
         return meetingId;

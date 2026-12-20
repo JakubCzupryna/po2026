@@ -20,7 +20,17 @@ public class Message {
         this.replyToId = replyToId;
         this.text = text;
     }
-
+    public Message(UUID id,
+                   UUID meetingId,
+                   Integer authorId,
+                   UUID replyToId,
+                   String text) {
+        this.id = id;
+        this.meetingId = meetingId;
+        this.authorId = authorId;
+        this.replyToId = replyToId;
+        this.text = text;
+    }
     public UUID getId() {
         return id;
     }

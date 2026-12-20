@@ -15,6 +15,12 @@ public class Registration {
         this.email = email;
         this.status = RegistrationStatus.PENDING;
     }
+    public Registration(UUID id, UUID meetingId, String email, RegistrationStatus status) {
+        this.id = id;
+        this.meetingId = meetingId;
+        this.email = email;
+        this.status = status;
+    }
 
     public UUID getId() {
         return id;

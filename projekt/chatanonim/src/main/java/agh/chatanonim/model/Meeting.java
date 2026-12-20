@@ -16,6 +16,13 @@ public class Meeting {
         this.status = MeetingStatus.REGISTRATION;
     }
 
+    public Meeting(UUID id, String name, UUID hostId, MeetingStatus status) {
+        this.id = id;
+        this.name = name;
+        this.hostId = hostId;
+        this.status = status;
+    }
+
     public UUID getId() {
         return id;
     }

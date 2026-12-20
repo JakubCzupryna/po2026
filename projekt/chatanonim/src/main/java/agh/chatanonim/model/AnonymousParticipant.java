@@ -17,6 +17,15 @@ public class AnonymousParticipant {
         this.tokenHash = tokenHash;
         this.blocked = false;
     }
+    public AnonymousParticipant(UUID meetingId,
+                                int anonymousId,
+                                String tokenHash,
+                                boolean blocked) {
+        this.meetingId = meetingId;
+        this.anonymousId = anonymousId;
+        this.tokenHash = tokenHash;
+        this.blocked = blocked;
+    }
 
     public UUID getMeetingId() {
         return meetingId;
