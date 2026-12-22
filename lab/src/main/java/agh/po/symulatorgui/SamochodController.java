@@ -87,32 +87,24 @@ public class SamochodController implements SamochodListener {
 
         biegUpButton.setOnAction(e -> {
             try {
-                skrzynia.zwiekszBieg();
+                samochod.zwiekszBieg();
             } catch (IllegalStateException ex) {
                 System.out.println("Błąd: " + ex.getMessage());
             }
         });
         biegDownButton.setOnAction(e -> {
             try {
-                skrzynia.zmniejszBieg();
+                samochod.zmniejszBieg();
             } catch (IllegalStateException ex) {
                 System.out.println("Błąd: " + ex.getMessage());
             }
         });
 
-        gazUpButton.setOnAction(e -> {
-            silnik.zwiekszObroty(500);
-        });
-        gazDownButton.setOnAction(e -> {
-            silnik.zmniejszObroty(500);
-        });
+        gazUpButton.setOnAction(e -> samochod.dodajGazu(500));
+        gazDownButton.setOnAction(e -> samochod.ujmijGazu(500));
 
-        wcisnijSprzegloButton.setOnAction(e -> {
-            sprzeglo.wcisnij();
-        });
-        zwolnijSprzegloButton.setOnAction(e -> {
-            sprzeglo.zwolnij();
-        });
+        wcisnijSprzegloButton.setOnAction(e -> samochod.wcisnijSprzeglo());
+        zwolnijSprzegloButton.setOnAction(e -> samochod.zwolnijSprzeglo());
 
 
         dodajAutoButton.setOnAction(e -> {
@@ -168,11 +160,6 @@ public class SamochodController implements SamochodListener {
         // Sprzęgło
         stanSprzeglaTextField.setText(sprzeglo.isWcisniete() ? "Wciśnięte" : "Zwolnione");
 
-        // Pozycja na mapie (aktualizacja obrazka)
-        if (carImageView != null) {
-            carImageView.setLayoutX(pozycja.getX());
-            carImageView.setLayoutY(pozycja.getY());
-        }
     }
 
     // Metoda do wywołania z zewnątrz
@@ -182,7 +169,7 @@ public class SamochodController implements SamochodListener {
     }
     @Override
     public void update() {
-        odswiezWidok();
+        Platform.runLater(() -> odswiezWidok());
     }
     private void ustawAktywny(Samochod nowy) {
         if (samochod != null) {

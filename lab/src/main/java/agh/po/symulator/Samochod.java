@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // klasa agregująca komponenty:
-public class Samochod {
+public class Samochod extends Thread {
     private Silnik silnik;
     private SkrzyniaBiegow skrzynia;
     private Sprzeglo sprzeglo;
@@ -14,6 +14,7 @@ public class Samochod {
     private double waga;
     private double predkoscMax;
     private Pozycja pozycja = new Pozycja(10, 10);
+    private volatile Pozycja cel;
 
     public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia, Sprzeglo sprzeglo,
                     String nrRejest, String model, double waga, double predkoscMax) {
@@ -25,6 +26,8 @@ public class Samochod {
         this.model = model;
         this.waga = waga;
         this.predkoscMax = predkoscMax;
+        setDaemon(true);
+        start();
     }
     public String getNrRejest() { return nrRejest; }
     public String getModel() { return model; }
@@ -97,5 +100,39 @@ public class Samochod {
 
     public Pozycja getPozycja() {
         return pozycja;
+    }
+
+    public double getPredkosc() {
+        if (!stanWlaczenia || sprzeglo.isWcisniete() || skrzynia.getAktualnyBieg() == 0) {
+            return 0;
+        }
+        // Przykładowe wyliczenie prędkości na podstawie obrotów i biegu
+        return (silnik.getObroty() / 100.0) * skrzynia.getAktualnyBieg();
+    }
+
+    public void jedzDo(Pozycja nowyCel) {
+        this.cel = nowyCel;
+    }
+
+    @Override
+    public void run() {
+        double dt = 0.1;
+        while (true) {
+            Pozycja docelowa = cel;
+            if (docelowa != null && !pozycja.rowna(docelowa)) {
+                pozycja.przenies(dt, getPredkosc(), docelowa);
+                notifyListeners();
+            }
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public String toString() {
+        return model + " (" + nrRejest + ")";
     }
 }
