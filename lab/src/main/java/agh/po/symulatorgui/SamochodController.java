@@ -13,6 +13,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.application.Platform;
 import agh.po.symulator.SamochodListener;
@@ -45,7 +46,7 @@ public class SamochodController implements SamochodListener {
     @FXML private Button usunAutoButton;
 
     @FXML private ImageView carImageView;
-
+    @FXML private Pane mapPane;
 
 
     private Samochod samochod;
@@ -124,6 +125,13 @@ public class SamochodController implements SamochodListener {
                 carComboBox.getItems().remove(wybrany);
                 carComboBox.getSelectionModel().selectFirst();
                 ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
+            }
+        });
+
+        mapPane.setOnMouseClicked(event -> {
+            if (samochod != null) {
+                Pozycja cel = new Pozycja(event.getX(), event.getY());
+                samochod.jedzDo(cel);
             }
         });
 

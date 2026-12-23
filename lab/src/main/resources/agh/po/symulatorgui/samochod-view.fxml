@@ -130,9 +130,9 @@
 
     <!-- ŚRODEK: Mapa -->
     <center>
-        <Pane style="-fx-background-color: lightgreen; -fx-border-color: #999; -fx-border-width: 1;" BorderPane.alignment="CENTER">
+        <Pane fx:id="mapPane" style="-fx-background-color: lightgreen; -fx-border-color: #999; -fx-border-width: 1;" BorderPane.alignment="CENTER">
             <children>
-                <ImageView fx:id="carImageView" fitWidth="100.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" />
+                <ImageView fx:id="carImageView" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" />
             </children>
         </Pane>
     </center>
